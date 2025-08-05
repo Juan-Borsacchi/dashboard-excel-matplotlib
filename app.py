@@ -13,8 +13,10 @@ if uploaded_file:
     # leitura do arquivo
     if uploaded_file.name.endswith(".csv"):
         df = pd.read_csv(uploaded_file)
+        df['Data'] = pd.to_datetime(df['Data'], format = '%d/%m/%Y')
     else:
         df = pd.read_excel(uploaded_file)
+        df['Data'] = pd.to_datetime(df['Data'], format = '%d/%m/%Y')
 
     st.subheader("Dados Brutos")
     st.dataframe(df,use_container_width = True)
@@ -52,12 +54,11 @@ if uploaded_file:
     # download do gráfico
     buffer = io.BytesIO()
     fig.savefig(buffer,format = 'png')
-    st.download_button("Baixar Gráfico como PNG",data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name + ".png",mime = "imagem/png")
+    st.download_button("Baixar Gráfico como PNG",data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name.replace(".xlsx",".png"),mime = "imagem/png")
 
     fig.savefig(buffer, format = 'jpg')
-    st.download_button("Baixar Gráfico como JPG", data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name + ".jpg", mime = "image/jpg")
+    st.download_button("Baixar Gráfico como JPG", data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name.replace(".xlsx",".png") + ".jpg", mime = "image/jpg")
 
     fig.savefig(buffer, format = 'pdf')
-    st.download_button("Baixar Gráfico como PDF", data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name + ".pdf", mime = "application/pdf")
+    st.download_button("Baixar Gráfico como PDF", data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name.replace(".xlsx",".png") + ".pdf", mime = "application/pdf")
     st.success("Gráfico gerado com sucesso!")
-    
