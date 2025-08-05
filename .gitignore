@@ -1,0 +1,20 @@
+# Arquivos e pastas a ignorar no Git
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+ENV/
+env/
+.idea/
+.vscode/
+.DS_Store
+
+# Streamlit cache
+.streamlit/
+
+# Arquivos exportados
+grafico.png
+grafico.jpg

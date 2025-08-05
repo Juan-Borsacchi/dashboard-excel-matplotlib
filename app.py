@@ -1,6 +1,7 @@
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
+import io
 
 st.set_page_config(page_title = "Dashboard Excel com Matplotlib",layout = "wide")
 
@@ -47,3 +48,16 @@ if uploaded_file:
         ax.set_title(f"{col_Y} por {col_X}")
 
     st.pyplot(fig)
+
+    # download do gráfico
+    buffer = io.BytesIO()
+    fig.savefig(buffer,format = 'png')
+    st.download_button("Baixar Gráfico como PNG",data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name + ".png",mime = "imagem/png")
+
+    fig.savefig(buffer, format = 'jpg')
+    st.download_button("Baixar Gráfico como JPG", data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name + ".jpg", mime = "image/jpg")
+
+    fig.savefig(buffer, format = 'pdf')
+    st.download_button("Baixar Gráfico como PDF", data = buffer.getvalue(), file_name = "Grafico_" + uploaded_file.name + ".pdf", mime = "application/pdf")
+    st.success("Gráfico gerado com sucesso!")
+    
