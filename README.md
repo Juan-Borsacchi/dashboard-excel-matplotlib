@@ -1,6 +1,6 @@
 # 📊 Dashboard de Análise de Dados com Streamlit + Matplotlib
 
-Dashboard interativo que lê planilhas Excel e gera gráficos automáticos com opção de exportação em PNG ou JPG.
+Dashboard interativo que lê planilhas Excel e gera gráficos automáticos com opção de exportação em PNG.
 
 ## 🚀 Tecnologias Utilizadas
 - Python 🐍
