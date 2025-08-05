@@ -16,7 +16,7 @@ streamlit run app.py
 ```
 
 ## 🖼️ Exportação de Gráficos
-Clique em "Exportar gráfico" e escolha PNG, JPG ou PDF.
+Clique em "Exportar gráfico" e ele será baixado em PNG.
 
 ## 📄 Licença
 Este projeto está licenciado sob a [MIT License](LICENSE).
