@@ -19,7 +19,7 @@ if uploaded_file:
     st.dataframe(df,use_container_width = True)
 
     st.subheader("Estatísticas")
-    st.write(df.describel())
+    st.write(df.describe())
 
     # opções de gráfico
     st.subheader("Gráfico Personalizado")
